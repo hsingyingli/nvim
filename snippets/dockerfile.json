@@ -1,0 +1,61 @@
+{
+  "Dockerfile template": {
+    "prefix": "dockerfile",
+    "description": "Generic Dockerfile template with placeholders",
+    "body": [
+      "# syntax=docker/dockerfile:1",
+      "FROM ${1:image}:${2:tag}",
+      "",
+      "ARG ${3:BUILD_ARG}=${4:default}",
+      "ENV ${5:KEY}=${6:value}",
+      "",
+      "WORKDIR ${7:/app}",
+      "",
+      "RUN groupadd --system --gid ${8:10001} ${9:app} && useradd --system --uid ${8} --gid ${8} --no-create-home ${9}",
+      "",
+      "COPY --chown=${8}:${8} ${10:.} ${11:.}",
+      "RUN ${12:command}",
+      "",
+      "EXPOSE ${13:8080}",
+      "USER ${8}:${8}",
+      "",
+      "ENTRYPOINT [\"${14:executable}\"]",
+      "CMD [\"${15:arg}\"]",
+      "$0"
+    ]
+  },
+  "Dockerfile multi-stage template": {
+    "prefix": "dockerfile-multi",
+    "description": "Generic multi-stage Dockerfile template with placeholders",
+    "body": [
+      "# syntax=docker/dockerfile:1",
+      "",
+      "# ---- build stage ----",
+      "FROM ${1:build-image}:${2:tag} AS ${3:builder}",
+      "",
+      "WORKDIR ${4:/src}",
+      "",
+      "COPY ${5:dependency-manifest} ./",
+      "RUN ${6:install-dependencies}",
+      "",
+      "COPY . .",
+      "RUN ${7:build-command}",
+      "",
+      "# ---- runtime stage ----",
+      "FROM ${8:runtime-image}:${9:tag}",
+      "",
+      "WORKDIR ${10:/app}",
+      "",
+      "RUN groupadd --system --gid ${11:10001} ${12:app} && useradd --system --uid ${11} --gid ${11} --no-create-home ${12}",
+      "",
+      "COPY --from=${3} --chown=${11}:${11} ${13:/src/output} ${14:./}",
+      "",
+      "EXPOSE ${15:8080}",
+      "USER ${11}:${11}",
+      "",
+      "ENTRYPOINT [\"${16:executable}\"]",
+      "CMD [\"${17:arg}\"]",
+      "$0"
+    ]
+  }
+}

@@ -20,22 +20,24 @@ return {
     {
       "sf",
       function()
-        Snacks.picker.explorer()
+        Snacks.picker.explorer({ cwd = vim.fn.expand("%:p:h") })
       end,
-      desc = "Explorer",
+      desc = "Explorer (buffer dir)",
     },
     {
       "sF",
       function()
-        Snacks.picker.explorer({ cwd = vim.fn.expand("%:p:h") })
+        Snacks.picker.explorer()
       end,
-      desc = "Explorer (cwd)",
+      desc = "Explorer (root)",
     },
   },
   opts = {
     picker = {
       sources = {
         explorer = {
+          hidden = true,
+          ignored = true,
           jump = { close = true },
           layout = {
             cycle = false,

@@ -1,8 +1,7 @@
 return {
   "nvimtools/none-ls.nvim",
   dependencies = "davidmh/cspell.nvim",
-  config = function()
-    local null_ls = require("null-ls")
+  opts = function(_, opts)
     local cspell = require("cspell")
     local cspell_config = {
       diagnostics_postprocess = function(diagnostic)
@@ -27,11 +26,9 @@ return {
         end,
       },
     }
-    null_ls.setup({
-      sources = {
-        cspell.diagnostics.with(cspell_config),
-        cspell.code_actions.with(cspell_config),
-      },
+    opts.sources = vim.list_extend(opts.sources or {}, {
+      cspell.diagnostics.with(cspell_config),
+      cspell.code_actions.with(cspell_config),
     })
   end,
 }

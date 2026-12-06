@@ -12,3 +12,13 @@ vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
 
 vim.opt.sessionoptions = "buffers,curdir,folds,help,winsize,globals,skiprtp"
+
+-- Jenkinsfile variants (e.g. Jenkinsfile.prod, deploy.jenkinsfile) as groovy
+vim.filetype.add({
+  extension = {
+    jenkinsfile = "groovy",
+  },
+  pattern = {
+    [".*/Jenkinsfile[._-].*"] = "groovy",
+  },
+})
