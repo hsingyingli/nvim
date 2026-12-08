@@ -11,25 +11,11 @@ return {
       desc = "Grep (cwd)",
     },
     {
-      "sg",
-      function()
-        Snacks.picker.grep()
-      end,
-      desc = "Grep",
-    },
-    {
-      "sf",
+      "sF",
       function()
         Snacks.picker.explorer({ cwd = vim.fn.expand("%:p:h") })
       end,
       desc = "Explorer (buffer dir)",
-    },
-    {
-      "sF",
-      function()
-        Snacks.picker.explorer()
-      end,
-      desc = "Explorer (root)",
     },
   },
   opts = {

@@ -22,3 +22,6 @@ vim.filetype.add({
     [".*/Jenkinsfile[._-].*"] = "groovy",
   },
 })
+
+-- use telescope as picker (enables LazyVim editor.telescope extra)
+vim.g.lazyvim_picker = "telescope"
